@@ -3,24 +3,26 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const connectDB = require("./src/config/db");
 const userRoutes = require("./src/routes/userRoutes");
+const productRoutes = require("./src/routes/productRoutes");
 
 const app = express();
 app.use(express.json());
-app.use(cors());  
+app.use(cors());
 
 dotenv.config();
 
 const PORT = process.env.PORT || 5000;
 
 // connect to MongoDB
-connectDB(); 
+connectDB();
 
 app.get("/", (req, res) => {
   res.send("WELCOME TO THE RABBIT API");
 });
 
-// API Routes 
+// API Routes
 app.use("/api/users", userRoutes);
+app.use("/api/products", productRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
