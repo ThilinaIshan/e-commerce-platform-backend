@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const bcrypt = require("bcrypt.js");
+const bcrypt = require("bcryptjs");
 
 const userSchema = new mongoose.Schema(
   {
@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
     },
     email: {
-      trpe: String,
+      type: String,
       required: true,
       unique: true,
       trim: true,
