@@ -19,6 +19,10 @@ const checkoutItemSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    quantity: {
+      type: Number,
+      required: true,
+    },
   },
   { _id: false }
 );
@@ -56,9 +60,9 @@ const checkoutSchema = new mongoose.Schema(
       type: String,
       default: "pending",
     },
-    /*paymentDeatils: {
-    type: mongoose.Schema.Types.Mixed //store payment-related details (transactionID, paypal response)
-  },*/
+    paymentDeatils: {
+      type: mongoose.Schema.Types.Mixed, //store payment-related details (transactionID, paypal response)
+    },
     isFinalized: {
       type: Boolean,
       default: false,
