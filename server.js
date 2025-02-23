@@ -9,6 +9,7 @@ const checkoutRoutes = require("./src/routes/checkoutRoutes");
 const orderRoutes = require("./src/routes/orderRoutes");
 const subscribeRoutes = require("./src/routes/subscribeRoutes");
 const adminRoutes = require("./src/routes/adminRoutes");
+const productAdminRoutes = require("./src/routes/productAdminRoutes");
 
 const app = express();
 app.use(express.json());
@@ -35,6 +36,7 @@ app.use("/api/subscribe", subscribeRoutes);
 
 // Admin Routes
 app.use("/api/admin/users", adminRoutes);
+app.use("/api/admin/products", productAdminRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
