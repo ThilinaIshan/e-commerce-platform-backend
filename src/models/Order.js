@@ -71,7 +71,7 @@ const orderSchema = new mongoose.Schema(
       type: String,
       default: "pending",
     },
-    statue: {
+    status: {
       type: String,
       enum: ["Processing", "Shipped", "Delivered", "Cancelled"],
       default: "Processing",
