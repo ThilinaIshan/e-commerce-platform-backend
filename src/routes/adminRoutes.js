@@ -17,4 +17,31 @@ router.get("/", protect, admin, async (req, res) => {
   }
 });
 
+// @route POST /api/admin/users
+// @desc Create a new user (Admin only)
+// @access Private/Admin
+router.post("/", protect, admin, async (req, res) => {
+  const { name, email, password, role } = req.body;
+
+  try {
+    let user = await User.findOne({ email });
+    if (user) {
+      return res.status(400).json({ message: "User already exists" });
+    }
+
+    user = new User({
+      name,
+      email,
+      password,
+      role: role || "customer",
+    });
+
+    await user.save();
+    return res.status(201).json({ message: "User created successfully", user });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 module.exports = router;
