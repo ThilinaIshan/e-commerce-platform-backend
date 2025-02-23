@@ -37,7 +37,27 @@ router.post("/", protect, admin, async (req, res) => {
     });
 
     await user.save();
-    return res.status(201).json({ message: "User created successfully", user });
+    res.status(201).json({ message: "User created successfully", user });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
+// @route PUT /api/admin/users/:id
+// @desc Update user info (admin only) - Name, email, and role
+// @access Private
+router.put("/:id", protect, admin, async (req, res) => {
+  try {
+    const user = await User.findById(req.params.id);
+    if (user) {
+      user.name = req.body.name || user.name;
+      user.email = req.body.email || user.email;
+      user.role = req.body.role || user.role;
+    }
+
+    const updatedUser = await user.save();
+    res.json({ message: "User updated successfully", user: updatedUser });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });
