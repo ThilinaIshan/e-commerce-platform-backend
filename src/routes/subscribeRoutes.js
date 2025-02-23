@@ -6,7 +6,7 @@ const router = express.Router();
 // @rpute POST /api/subscribe
 // @desc Handle newsletter subscription
 // @access Public
-router.post("/subscribe", async (req, res) => {
+router.post("/", async (req, res) => {
   const { email } = req.body;
 
   if (!email) {
